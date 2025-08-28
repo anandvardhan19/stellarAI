@@ -1,0 +1,16 @@
+# Development dependencies
+pytest>=6.0.0
+pytest-cov>=3.0.0
+black>=21.0.0
+flake8>=4.0.0
+mypy>=0.910
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Documentation
+sphinx>=4.0.0
+sphinx-rtd-theme>=1.0.0
+
+# Additional development tools
+pre-commit>=2.15.0
+isort>=5.9.0

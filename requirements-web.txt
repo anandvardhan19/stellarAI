@@ -1,0 +1,10 @@
+# Web application dependencies for StellarAI
+streamlit>=1.28.0
+plotly>=5.15.0
+pandas>=1.5.0
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Core dependencies (already in requirements.txt)
+numpy>=1.21.0
+matplotlib>=3.5.0
