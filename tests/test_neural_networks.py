@@ -42,7 +42,7 @@ class TestLayers(unittest.TestCase):
         
         # Check weight and bias shapes
         self.assertEqual(layer.weights.shape, (5, 3))
-        self.assertEqual(layer.biases.shape, (3,))
+        self.assertEqual(layer.bias.shape, (1, 3))
         
         # Check that weights are initialized (not all zeros)
         self.assertFalse(np.all(layer.weights == 0))
@@ -121,30 +121,42 @@ class TestOptimizers(unittest.TestCase):
     def test_sgd_optimizer(self):
         """Test SGD optimizer."""
         sgd = SGD(learning_rate=0.01)
+        layer = DenseLayer(2, 2)
         
-        # Test parameter update
-        params = np.array([[1, 2], [3, 4]])
-        gradients = np.array([[0.1, 0.2], [0.3, 0.4]])
+        # Set up gradients
+        layer.grad_weights = np.array([[0.1, 0.2], [0.3, 0.4]])
+        layer.grad_bias = np.array([[0.1, 0.2]])
         
-        updated_params = sgd.update(params, gradients)
+        # Store original weights
+        original_weights = layer.weights.copy()
+        original_bias = layer.bias.copy()
+        
+        # Update parameters
+        sgd.update(layer)
         
         # Parameters should be updated
-        self.assertFalse(np.array_equal(params, updated_params))
-        self.assertEqual(updated_params.shape, params.shape)
+        self.assertFalse(np.array_equal(layer.weights, original_weights))
+        self.assertFalse(np.array_equal(layer.bias, original_bias))
     
     def test_adam_optimizer(self):
         """Test Adam optimizer."""
         adam = Adam(learning_rate=0.01)
+        layer = DenseLayer(2, 2)
         
-        # Test parameter update
-        params = np.array([[1, 2], [3, 4]])
-        gradients = np.array([[0.1, 0.2], [0.3, 0.4]])
+        # Set up gradients
+        layer.grad_weights = np.array([[0.1, 0.2], [0.3, 0.4]])
+        layer.grad_bias = np.array([[0.1, 0.2]])
         
-        updated_params = adam.update(params, gradients)
+        # Store original weights
+        original_weights = layer.weights.copy()
+        original_bias = layer.bias.copy()
+        
+        # Update parameters
+        adam.update(layer)
         
         # Parameters should be updated
-        self.assertFalse(np.array_equal(params, updated_params))
-        self.assertEqual(updated_params.shape, params.shape)
+        self.assertFalse(np.array_equal(layer.weights, original_weights))
+        self.assertFalse(np.array_equal(layer.bias, original_bias))
 
 
 if __name__ == '__main__':
